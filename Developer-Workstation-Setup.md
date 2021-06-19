@@ -33,7 +33,7 @@ NOTE.. you need to have enterprise edition in order to run a server via the ide.
 TODO: Insert project preferences here... stuff like save actions... and adding the JRE to Eclipse. 
 
 15. Open up the servers tab on your vertical toolbar. I've seen it on both the right and left side, so I'll just show you a picture of mine.
-https://user-images.githubusercontent.com/44714406/122656101-5ed1da00-d11d-11eb-8cd1-e15506201554.png
+![](https://user-images.githubusercontent.com/44714406/122656101-5ed1da00-d11d-11eb-8cd1-e15506201554.png)
 
 16. There should be a link that say's something to the effect of "no servers are avail... "  click on that
 
@@ -64,14 +64,14 @@ https://user-images.githubusercontent.com/44714406/122656101-5ed1da00-d11d-11eb-
 29. It should ask for your username and password that you just created.
 
 30. Navigate deployments -> plus button -> upload deployment 
-https://user-images.githubusercontent.com/44714406/122656467-6c3c9380-d120-11eb-8395-8f84687079bd.png
+![](https://user-images.githubusercontent.com/44714406/122656467-6c3c9380-d120-11eb-8395-8f84687079bd.png)
 
 31. "Choose a file" is a link, select that to browse to your copy of mysql-connector-java-8.0.24.jar and upload it.
 
 32. Keep hitting next and finish.
 
 33.Navigate to Configuration -> Subsystems -> Datasources & Drivers -> Datasources -> Plus Button
-https://user-images.githubusercontent.com/44714406/122656569-511e5380-d121-11eb-9343-0be2668a8638.png
+![](https://user-images.githubusercontent.com/44714406/122656569-511e5380-d121-11eb-9343-0be2668a8638.png)
 
 34.Follow the wizard.. select mysql -> next -> keep the defaults -> next -> Driver name is a drop down, select the mysql-connector-java-8.0.24.jar -> next 
 
