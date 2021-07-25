@@ -31,6 +31,9 @@ Our project uses Lombock to generate our getters and setters, and saves us from 
 
 click libraries -> add-jars  -> browse and add the following jar Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\lombok-1.18.20.jar
 
+Right click on Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\lombok-1.18.20.jar in your project explorer, and run as a java application, follow the install prompts and restart eclipse
+
+
 The project will currently have errors. This is because we need to generate your m2 repository for the project dependencies. Right click on trunk -> Maven -> Maven Install
 
 If this process errors, it's likely your eclipse isn't pointing to the correct jdk version we are using 8 and not 16, for instance on my primary machine at home my JAVA_HOME is set to JDK 16, so I have to manually point to 1.8 (I have no current justification for not just using java 16 other than that's what we use at work)
