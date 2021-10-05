@@ -11,7 +11,7 @@ Find some way to clone the repository to your workspace. I personally use Git Kr
 
 Launch Eclipse and then select the root directory of your cloned project as the workspace. 
 
-At the very top right hand corner of Eclipse you should have a few "Perspectives" that you can swap between, you are currently in the "Git perspective". Go to the Java EE perspective you should now be in a development mode and you should see the project in your file manager.
+Go to the Java EE perspective you should now be in a development mode and you should see the project in your file manager.
 
 Right click white space in the project explorer, and select import -> import -> Maven -> Existing Maven projects
 
