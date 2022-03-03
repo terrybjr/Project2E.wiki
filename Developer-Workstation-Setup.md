@@ -130,18 +130,21 @@ We now need to configure the server, all of the database connection magic happen
 Navigate to the following directory: C:\Users\l33tc\Documents\Development\Servers\wildfly-23.0.2.Final\bin
 For you it will be different obviously...
 
-We now need to add an administrator to the server run the appropriate add-user.EXT program. For Windows it's add-user.bat, for linux is .sh...etc
+We now need to add an administrator to the server.
+Run the appropriate add-user.EXT program. For Windows it's add-user.bat, for linux is .sh...etc
+
 The command line will prompt you as to what type of user we want to add.. we want to add a Manager.
+
 We then want to give the user a name eg. Admin
+
 We then give the user a password... make it what you want... just dont forget it.
+
 Hit enter when it asks you for groups... and then type yes and then no for the following prompts
 
 Now that a user has been created we want to enter the the following into a browser: http://127.0.0.1:9990
 
 
 The prompt is fairly straight forward, just add username and password, you will be using these to access your server.
-
-Once finished navigate to http://127.0.0.1:9990 in a browser and login to the user we just created.
 
 This is the management console for our application server. It is here that a GUI is hosted to manage our dependencies. 
 
@@ -150,24 +153,38 @@ Navigate deployments -> plus button -> upload deployment
 
 "Choose a file" is a link, select that and then browse to Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\mysql-connector-java-8.0.24.jar and upload it.
 
-32. Keep hitting next and finish.
+This file that we just uploaded is the interface that teaches our server how to communicate with our database.
 
-33.Navigate to Configuration -> Subsystems -> Datasources & Drivers -> Datasources -> Plus Button
+Keep hitting next and finish.
+
+We now want to hook up our database.
+
+Navigate to Configuration -> Subsystems -> Datasources & Drivers -> Datasources -> Plus Button
 ![](https://user-images.githubusercontent.com/44714406/122656569-511e5380-d121-11eb-9343-0be2668a8638.png)
 
-34.Follow the wizard.. select mysql -> next -> keep the defaults -> next -> Driver name is a drop down, select the mysql-connector-java-8.0.24.jar -> next 
+Follow the wizard.. select mysql -> next -> keep the defaults -> next -> Driver name is a drop down, select the mysql-connector-java-8.0.24.jar -> next 
 
-35, now you need to enter the database information the url is jdbc:mysql://24.242.87.134:3306/project2e and your username and password should be unique. Get in contact with Brian for a new one of those.
+IF CONNECTING TO MY DATABASE Use the following JDBC URL: jdbc:mysql://76.201.21.60:3306/project2e-*YOURNAME*
+IF CONNECTING TO YOUR OWN DATABASE use the appropriate IP address.
+Now you need to enter the database information the url is jdbc:mysql://76.201.21.60:3306/project2e-brian
+The username will be dun-gen-app. The password can be obtained from Brian. 
+Hit next and you should be able to test your connection. If it passes.. great!!! you're done, finish the wizard out.
 
-36 Hit next and you should be able to test your connection. If it passes.. great!!! you're done, finish the wizard out.
+Now go back into eclipse right click on trunk -> maven -> install. 
 
-37. Now go back into eclipse right click on trunk -> maven -> install. 
+Once the install finishes, drill down into trunk -> application -> project-2e -> ear -> target -> right click on project-2e.ear and mark as deployable. If the file isn't showing you might have to right click on the ear project and refresh.
 
-38. Once the install finishes, drill down into trunk -> application -> project-2e -> ear -> target -> right click on project-2e-ear-0.0.1-SNAPSHOT.ear and mark as deployable. If the file isn't showing you might have to right click on the ear project and refresh.
+The file should now deploy to the running server and the console should be logging the status of the deployment. Everything theoretically should work. If not let Brian know and I can help you debug. In this case... now news is good news. 
 
-39. The file should now deploy to the running server and the console should be logging the status of the deployment. Everything theoretically should work. If not let Brian know and I can help you debug. In this case... now news is good news. 
+You should now be able to Navigate to the following and visit the REST api.
 
-40. Since this is a backend only project I'll write a simple rest response so we know everything is up and running and I'll add that here.
+http://localhost:8080/project-2e-ws/api/apiee/index.html
+![image](https://user-images.githubusercontent.com/44714406/156657309-e2aed25f-5e27-4cd9-9f0f-d92411ef7cdc.png)
+
+The debug log file is located at 
+C:\Users\l33tc\Documents\Development\Servers\wildfly-23.0.2.Final\standalone\log
+
+![image](https://user-images.githubusercontent.com/44714406/156657723-b1c4f407-ce40-4868-b0dc-f8e0fadd7c6b.png)
 
 
 
