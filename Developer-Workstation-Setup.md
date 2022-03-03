@@ -31,29 +31,51 @@ On the General -> Workspace -> build... disable "build automatically", and make 
 
 On Java -> Installed JRES set this to the JDK we installed. If you have to click add, and then navigate to the install directory.
 ![image](https://user-images.githubusercontent.com/44714406/156645919-84523a59-e34f-4c95-a53a-c398593e9e87.png)
+Make sure to check it once you are finished adding it.
 
+On Validation click disable all and hit apply.
+![image](https://user-images.githubusercontent.com/44714406/156646364-399053cf-5882-4d13-b4be-98e2b0f7a7d8.png)
 
-Go to the Java EE perspective you should now be in a development mode and you should see the project in your file manager.
+On Maven -> Installations 
+We will set the Maven to our own local installation similar to our JDK.
+![image](https://user-images.githubusercontent.com/44714406/156646708-64aba53f-74d3-4ef4-9c93-dc1d4473cd52.png)
 
-Right click white space in the project explorer, and select import -> import -> Maven -> Existing Maven projects
+On Java -> Editor -> Save Actions
+Check it how you see here.
+![image](https://user-images.githubusercontent.com/44714406/156646912-e51cfd9a-a777-461d-8b2f-d2a470398158.png)
+
+Then go into configure and match the following pictures.
+![image](https://user-images.githubusercontent.com/44714406/156647004-91417c04-14a7-49d4-a568-bd22d6f3e238.png)
+![image](https://user-images.githubusercontent.com/44714406/156647066-51c03c5b-ee24-4014-b75c-473dcf17b0cc.png)
+![image](https://user-images.githubusercontent.com/44714406/156647126-92035f7a-4924-4559-86b2-48090065051f.png)
+If it wasn't mentioned above assume you don't have to change it.
+
+On Java -> Code Style click "Edit" and then put 'p' for the prefix 
+![image](https://user-images.githubusercontent.com/44714406/156647417-9cfec022-4c1f-4fef-8383-6ce793f57232.png)
+
+Apply all of your changes.
+
+Go to the Java EE perspective, you can navigate between perspectives at the top right.
+![image](https://user-images.githubusercontent.com/44714406/156647693-de90fd3a-35a4-4f36-98e9-70260595759b.png)
+
+You should now be starting at an empty project.
+
+In the project explorer click on import -> Maven -> Existing Maven Projects
+![image](https://user-images.githubusercontent.com/44714406/156648011-4a29cb46-8019-488c-84b5-7f492383ae50.png)
 
 Click 'browse' and then select trunk and hit okay.
 
 You should see a bunch of pom files populate in the list, if so, go ahead and click okay. 
+![image](https://user-images.githubusercontent.com/44714406/156648229-61717c54-5065-4ba9-9905-8f724b335543.png)
 
-Navigate to Window -> Preferences (on MacOS it's under 'Eclipse') and then towards the bottom click on import preferences
-
-![image](https://user-images.githubusercontent.com/44714406/126883460-66f031c4-7bc9-4dd6-a2e7-d9851a3a3b9a.png)
-
-browse to Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\ and select project_settings.epf
-
-It will prompt you to restart, do so. This file automatically configures our code formatting and everything that I've already set up. If for some reason you want to change your theme back to 'light' you can do so by navigating to window -> preferences -> general -> appearance -> it should be the top selection. Make your change, and restart eclipse.
+You should now have the project imported into eclipse.
 
 Our project uses Lombock to generate our getters and setters, and saves us from having to generate a ton of boilerplate code. In your project explorer, expand trunk -> application -> project2E -> right click on project-2e-ejb and hover over build and select configure build path
 
 click libraries -> add-jars  -> browse and add the following jar Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\lombok-1.18.20.jar
 
-Right click on Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\lombok-1.18.20.jar in your project explorer, and run as a java application, follow the install prompts and restart eclipse
+Right click on Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\Referenced Libraries\lombok-1.18.20.jar in your project explorer, and run as a java application, follow the install prompts and restart eclipse
+![image](https://user-images.githubusercontent.com/44714406/156648900-d66f647f-3616-461e-b8c6-c3156442b028.png)
 
 
 The project will currently have errors. This is because we need to generate your m2 repository for the project dependencies. Right click on trunk -> Maven -> Maven Install
@@ -61,41 +83,72 @@ The project will currently have errors. This is because we need to generate your
 If this process errors, it's likely your eclipse isn't pointing to the correct jdk version we are using 8 and not 16, for instance on my primary machine at home my JAVA_HOME is set to JDK 16, so I have to manually point to 1.8 (I have no current justification for not just using java 16 other than that's what we use at work)
 To check jdk version go to window -> preferences -> Java -> installed JREs--- and manually point this to the install location of your Java 1.8 JDk
 
-Open up the servers tab on your vertical toolbar. I've seen it on both the right and left side, so I'll just show you a picture of mine.
-![](https://user-images.githubusercontent.com/44714406/122656101-5ed1da00-d11d-11eb-8cd1-e15506201554.png)
+If everything has gone well so far!, you will see the following in your console!
+![image](https://user-images.githubusercontent.com/44714406/156649296-146095e7-de19-4f06-8357-a52fabb31053.png)
 
-There should be a link that say's something to the effect of "no servers are avail... "  click on that
+Then check the following directory for the deployable ear file
+![image](https://user-images.githubusercontent.com/44714406/156649365-e9ab4c56-f46e-4dc7-810d-4268ee62c8ba.png)
+
+Awesome! you've built the Dun-Gen backend application.
+
+Now we need a local dev server to deploy the application on.
+
+Open up the "Servers Tab" near the bottom 
+![image](https://user-images.githubusercontent.com/44714406/156649602-93b888d1-4064-49f3-afb4-79da19a0d151.png)
+
+Click on the hyperlink "No servers...."
 
 You should be presented now with a list of files, one of them should be JBOSS community open that up and there should be a link to download the toolset. Click that and follow the prompts.
 
 You should now be presented with a list of wildfly servers, select Wildfly 23.
+![image](https://user-images.githubusercontent.com/44714406/156649843-18de8c93-9e9a-4329-9b26-a22485474526.png)
 
  Hit next until you are presented with a page asking you to name the server.
 
-You can name it if you want, I don't think it matters, however, select a home directory for the installation that you can get to easily. Where that is, is up to you. Click alternate JRE and select the JRE 1.8.291
+You can name it if you want, I don't think it matters.
 
-Above the "Browse button" select download and install runtime.
+If this is your first time installing a server you will see a "Download and install runtime" hyperlink, select that.
 
 Select the latest version of wildfly 23 and follow the prompts to install the server.
 
-Once finished hit keep hitting next and then finish. (I'll clean this up later).
+I put my "Install folder" in C:\Users\l33tc\Documents\Development\Servers
+
+Now select an alternate JRE and select our JDK that we installed earlier.
+
+Hit next and then finish.
+![image](https://user-images.githubusercontent.com/44714406/156650704-953bf8b8-0fb0-4eb0-b4d7-d8fe0d0b45a0.png)
+
 
 You should now be out of the wizard, and looking at your newly created server in eclipse. right click the server -> start
 
 The server will now launch. and you will know it's finished launching when it gives you some links to visit to manage the server.
+![image](https://user-images.githubusercontent.com/44714406/156650868-4f484602-6a0b-4694-a308-9cd73b0daea4.png)
 
-Navigate to the *SERVER DIRECTORY*/bin folder in a command line interface and run the appropriate "adduser.EXT" file. sh for linux or .bat for windows. 
+# Configure Server
+We now need to configure the server, all of the database connection magic happens via the application server. 
+
+Navigate to the following directory: C:\Users\l33tc\Documents\Development\Servers\wildfly-23.0.2.Final\bin
+For you it will be different obviously...
+
+We now need to add an administrator to the server run the appropriate add-user.EXT program. For Windows it's add-user.bat, for linux is .sh...etc
+The command line will prompt you as to what type of user we want to add.. we want to add a Manager.
+We then want to give the user a name eg. Admin
+We then give the user a password... make it what you want... just dont forget it.
+Hit enter when it asks you for groups... and then type yes and then no for the following prompts
+
+Now that a user has been created we want to enter the the following into a browser: http://127.0.0.1:9990
+
 
 The prompt is fairly straight forward, just add username and password, you will be using these to access your server.
 
-Once finished navigate to http://127.0.0.1:9990 in a browser 
+Once finished navigate to http://127.0.0.1:9990 in a browser and login to the user we just created.
 
-It should ask for your username and password that you just created.
+This is the management console for our application server. It is here that a GUI is hosted to manage our dependencies. 
 
-30. Navigate deployments -> plus button -> upload deployment 
+Navigate deployments -> plus button -> upload deployment 
 ![](https://user-images.githubusercontent.com/44714406/122656467-6c3c9380-d120-11eb-8395-8f84687079bd.png)
 
-31. "Choose a file" is a link, select that and then browse to Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\mysql-connector-java-8.0.24.jar and upload it.
+"Choose a file" is a link, select that and then browse to Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\mysql-connector-java-8.0.24.jar and upload it.
 
 32. Keep hitting next and finish.
 
