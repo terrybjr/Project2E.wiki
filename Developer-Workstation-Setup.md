@@ -17,6 +17,22 @@ In the below image, you can see that I'm cloning the project via Git Kraken, it 
 
 Launch Eclipse and then select the root directory of your cloned project as the workspace. 
 
+In my case this is now the C:\Workspaces\Dun-Gen\Project2E directory.
+
+Once eclipse loads we are going to configure our development settings. 
+
+navigate to window -> preferences 
+
+On the general tab uncheck "Always run in background"
+![image](https://user-images.githubusercontent.com/44714406/156645602-be5f716c-6162-427a-a430-a90eee709c59.png)
+
+On the General -> Workspace -> build... disable "build automatically", and make sure "save automatically before build" is checked
+![image](https://user-images.githubusercontent.com/44714406/156645657-4145a2c1-f3aa-4e67-98b9-7d410d8993e7.png)
+
+On Java -> Installed JRES set this to the JDK we installed. If you have to click add, and then navigate to the install directory.
+![image](https://user-images.githubusercontent.com/44714406/156645919-84523a59-e34f-4c95-a53a-c398593e9e87.png)
+
+
 Go to the Java EE perspective you should now be in a development mode and you should see the project in your file manager.
 
 Right click white space in the project explorer, and select import -> import -> Maven -> Existing Maven projects
