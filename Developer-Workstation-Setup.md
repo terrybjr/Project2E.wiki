@@ -9,6 +9,12 @@ If you do not have git installed, now is a good time to do so, https://git-scm.c
 
 Find some way to clone the repository to your workspace. I personally use Git Kraken as a user-friendly GUI for git management. But it's not required, if you want to use the command line go for it.
 
+In my case The workspace I've created for this tutorial is in the following directory:
+C:\Workspaces\Dun-Gen
+
+In the below image, you can see that I'm cloning the project via Git Kraken, it has direct integration with Github and you can login to your account and access your repositories.
+![image](https://user-images.githubusercontent.com/44714406/156644544-91ba962a-c042-49da-8060-433447c8314f.png)
+
 Launch Eclipse and then select the root directory of your cloned project as the workspace. 
 
 Go to the Java EE perspective you should now be in a development mode and you should see the project in your file manager.
