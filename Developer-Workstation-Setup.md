@@ -1,3 +1,5 @@
+# Software Setup
+
 Make sure you already have the required JDK installed on your machine. At the time of writing that version is JDK 8u291
 Make sure that the Environment Variable  JAVA_HOME is pointing to the install directory for your JDK.
 You should also add Java to your PATH variable. You should be able to execute the java -version command. If you don't know how to do this there are tons of tutorials online.
@@ -18,6 +20,8 @@ In the below image, you can see that I'm cloning the project via Git Kraken, it 
 Launch Eclipse and then select the root directory of your cloned project as the workspace. 
 
 In my case this is now the C:\Workspaces\Dun-Gen\Project2E directory.
+
+# Development Settings
 
 Once eclipse loads we are going to configure our development settings. 
 
@@ -55,6 +59,8 @@ On Java -> Code Style click "Edit" and then put 'p' for the prefix
 
 Apply all of your changes.
 
+# Importing the Project
+
 Go to the Java EE perspective, you can navigate between perspectives at the top right.
 ![image](https://user-images.githubusercontent.com/44714406/156647693-de90fd3a-35a4-4f36-98e9-70260595759b.png)
 
@@ -70,6 +76,7 @@ You should see a bunch of pom files populate in the list, if so, go ahead and cl
 
 You should now have the project imported into eclipse.
 
+# Dependencies
 Our project uses Lombock to generate our getters and setters, and saves us from having to generate a ton of boilerplate code. In your project explorer, expand trunk -> application -> project2E -> right click on project-2e-ejb and hover over build and select configure build path
 
 click libraries -> add-jars  -> browse and add the following jar Workspace\Project2E\trunk\application\project-2e\project-2e-ejb\src\main\resources\lombok-1.18.20.jar
@@ -92,6 +99,8 @@ Then check the following directory for the deployable ear file
 Awesome! you've built the Dun-Gen backend application.
 
 Now we need a local dev server to deploy the application on.
+
+# Server Install
 
 Open up the "Servers Tab" near the bottom 
 ![image](https://user-images.githubusercontent.com/44714406/156649602-93b888d1-4064-49f3-afb4-79da19a0d151.png)
