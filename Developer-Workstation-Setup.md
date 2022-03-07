@@ -211,7 +211,7 @@ C:\Users\l33tc\Documents\Development\Servers\wildfly-23.0.2.Final\standalone\log
 
 ![image](https://user-images.githubusercontent.com/44714406/156657723-b1c4f407-ce40-4868-b0dc-f8e0fadd7c6b.png)
 
-If you are presented with a keycloak login form. Create an account and Ping Brian to have an administration role placed on you so you can access the API page. 
+
 
 
 
