@@ -176,9 +176,25 @@ Follow the wizard.. select mysql -> next -> keep the defaults -> next -> Driver 
 IF CONNECTING TO MY DATABASE Use the following JDBC URL: jdbc:mysql://76.201.21.60:3306/project2e-*YOURNAME*
 IF CONNECTING TO YOUR OWN DATABASE use the appropriate IP address.
 Now you need to enter the database information the url is jdbc:mysql://76.201.21.60:3306/project2e-brian
-The username will be dun-gen-app. The password can be obtained from Brian. 
-Hit next and you should be able to test your connection. If it passes.. great!!! you're done, finish the wizard out.
+The username will be dun-gen-app. The password can be obtained from Brian.
+Hit next and you should be able to test your connection. If it passes.. great!!! you're done, finish the wizard out. 
 
+## Auth Setup.
+To get SSO working with wildfly and java EE. We need to perform a single administrative task. Assuming you have Wildfly 23 installed, we needed to install a key cloak adapter to our server. This provides the server with the information it needs to handle the auth, and propagate the security from the Rest layer to the EJB layer.... More on that later.
+The adapter can be installed from this link https://www.keycloak.org/downloads.
+For you convenience it resides within this project already within the Project2E/Setup-Files directory.
+
+This file needs to be extracted and then the contents copied to the Wildfly directory. You will see it's files match up. So they should copy smoothly.
+![image](https://user-images.githubusercontent.com/44714406/156954986-a9038d33-b659-4289-beac-d4d8c6441bd0.png)
+
+Once finished, you will navigate to your servers bin directory via a console and execute the following in the command line.
+
+jboss-cli.bat --file=adapter-install-offline.cli
+
+If everything goes smoothly you will see this.
+![image](https://user-images.githubusercontent.com/44714406/156955176-e1d86c3b-b28c-4aad-ad51-caaf8e1d8a4a.png)
+
+## Running the application.
 Now go back into eclipse right click on trunk -> maven -> install. 
 
 Once the install finishes, drill down into trunk -> application -> project-2e -> ear -> target -> right click on project-2e.ear and mark as deployable. If the file isn't showing you might have to right click on the ear project and refresh.
@@ -194,6 +210,8 @@ The debug log file is located at
 C:\Users\l33tc\Documents\Development\Servers\wildfly-23.0.2.Final\standalone\log
 
 ![image](https://user-images.githubusercontent.com/44714406/156657723-b1c4f407-ce40-4868-b0dc-f8e0fadd7c6b.png)
+
+If you are presented with a keycloak login form. Create an account and Ping Brian to have an administration role placed on you so you can access the API page. 
 
 
 
