@@ -46,6 +46,7 @@ The server is now ready to rock.
 
 In Java we need to add a couple files... in the ejb project we need to add the following file src/main/resources/META_INF/jboss-ejb3.xml
 contents
+
 `<?xml version="1.1" encoding="UTF-8"?>
 <jboss:ejb-jar xmlns:jboss="http://www.jboss.com/xml/ns/javaee"
     xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -67,6 +68,7 @@ If this file does not exist we will have access to the security context in the R
 
 In the Web project we need to add a couple files:
 src/main/webapp/WEB-INF/jboss-web.xml
+
 `<?xml version="1.0" encoding="UTF-8"?>
 <jboss-web>
 	<security-domain>keycloak</security-domain>
@@ -74,6 +76,7 @@ src/main/webapp/WEB-INF/jboss-web.xml
 This file declares our security domain, similar to the matching ejb.xml... I believe the default is the "other" domain... 
 
 src/main/webapp/WEB-INF/keycloak.json
+
 `{
   "realm": "Dun-Gen",
   "auth-server-url": "http://76.201.21.60:8080/",
