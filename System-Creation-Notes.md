@@ -73,6 +73,7 @@ src/main/webapp/WEB-INF/jboss-web.xml
 <jboss-web>
 	<security-domain>keycloak</security-domain>
 </jboss-web>`
+
 This file declares our security domain, similar to the matching ejb.xml... I believe the default is the "other" domain... 
 
 src/main/webapp/WEB-INF/keycloak.json
