@@ -5,24 +5,29 @@ The above link walks you through the installation process as well as logging int
 
 To secure an application with Keycloak then, it is recommended that you create a new "Realm" as Master is reserved for Keycloak administration.
 I created a Realm for Dun-Gen
+
 ![image](https://user-images.githubusercontent.com/44714406/156953562-b31e803f-2771-4f92-8505-cc430074fe3f.png)
 
 After that I created a Client for our application, again the client is named Dun-Gen.
 These are my client settings. I'm not super sure what the some of the settings are... I'll do some research into things like Root URL. I'm not sure they make much of a difference, because we specify the security URL paths in Java. 
+
 ![image](https://user-images.githubusercontent.com/44714406/156953713-7f5ff04a-c6fb-4d5c-93a5-5683a9a0ab73.png)
 
 We then add the roles we would like to add to our users. Make sure you are doing this under the Realm you created.
 ![image](https://user-images.githubusercontent.com/44714406/156953934-692bcb1a-2756-460a-82fb-230af795bab6.png)
 
 From There you can add a user/users to your application.
+
 ![image](https://user-images.githubusercontent.com/44714406/156954080-76ea1b51-bd8d-4321-ba51-84ccb7d8c7bd.png)
 
 You can also setup user self-registration.
+
 ![image](https://user-images.githubusercontent.com/44714406/156954142-e42111bb-3544-48d4-bab2-d7fa58346605.png)
 
 _On the above point... TODO: I still need to figure out how we can assign a "USER" role to our application. We just might end up requiring them to have an authenticated context at all... Maybe the API can add roles? hmm..._
 
 From here we can add roles the user. 
+
 ![image](https://user-images.githubusercontent.com/44714406/156954435-4e5eeafe-a4fa-4798-9cb6-1d0bee933b86.png)
 
 Now when the user logs into a secure system they will gain the valid roles and this is all done by the third party system. We can even add logins from google and other social accounts that way the user doesn't have to register an email with us. 
@@ -114,6 +119,14 @@ We specify the URLS we want to protect as well as the login authentication metho
 
 This is enough to get our web app to redirect un-authenticated connections to the Keycloak service. 
 
+## Note on versions of wildfly past 24.
+Wildfly recently made updates to the server to smartly connect to Keycloak without the use of the Adapter. This is all well and good... but it turns out you still need to define the security domain for Keycloak within the standalone.xml file. This typically happens when we run the Adapter installer. I didn't want to mess with it so we are sticking to 23 for now until I work up the courage to figure that out... anyways here are the changes that need to be made when using versions 25+. 
+
+In our web.xml file, the "auth-method" tag now needs to refer to OIDC.
+In our jboss-web.xml the security-domain needs to refer to "other".. I believe this is wrong actually.. and needs to still needs to refer to keycloak... or something.. but wildfly only ships with the "other" domain. 
+In our jboss-ejb3.xml repeat ^^
+Rename keycloak.json to oidc.json.
+This will get our system to work like normal.. but the system will not propagate context from jax.rs to EJB... I intend to fix this at some point... but for now wildfly 23 works just fine.
 
 
 
