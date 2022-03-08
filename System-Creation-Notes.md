@@ -129,6 +129,26 @@ Rename keycloak.json to oidc.json.
 This will get our system to work like normal.. but the system will not propagate context from jax.rs to EJB... I intend to fix this at some point... but for now wildfly 23 works just fine.
 
 
+# HTTPS and Live hosting.
+In order to get HTTPS working, we use a proxy... namely cloudflare.com... more on that later...
+
+## Proxy setup in Wildfly. 
+To get the proxy working needed to add the values proxy-address-forwarding-"true" to the below in standalone.xml
+<subsystem xmlns="urn:jboss:domain:undertow:12.0" default-server="default-server" default-virtual-host="default-host" default-servlet-container="default" default-security-domain="other" statistics-enabled="${wildfly.undertow.statistics-enabled:${wildfly.statistics-enabled:false}}">
+            <buffer-cache name="default"/>
+            <server name="default-server">
+                <http-listener name="default" socket-binding="http" redirect-socket="https" enable-http2="true" proxy-address-forwarding="true"/>
+                <https-listener name="https" socket-binding="https" security-realm="ApplicationRealm" enable-http2="true" proxy-address-forwarding="true"....
+
+To Force HTTPS to enable need to edit the following
+   <interface name="public">
+            <inet-address value="${jboss.bind.address:0.0.0.0}"/>
+        </interface>
+
+
+To Have Dun-Gen.com not require a :8080 need to set the port number to 80
+<socket-binding name="http" port="${jboss.http.port:80}"/>
+
 
 
 
